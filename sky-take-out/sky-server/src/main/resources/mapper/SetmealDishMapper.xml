@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.SetmealDishMapper">
+    <select id="getSetmealDishIdByDishId" resultType="java.lang.Long">
+        select setmeal_id from setmeal_dish where dish_id in
+        <foreach collection="dishIds" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
+    <insert id="insertBatch">
+        insert into setmeal_dish
+        (setmeal_id,name,dish_id,price,copies)
+        values
+            <foreach collection="setmealDishes" item="setmeal" separator=",">
+                (#{setmeal.setmealId},#{setmeal.name},#{setmeal.dishId},#{setmeal.price},#{setmeal.copies})
+            </foreach>
+    </insert>
+</mapper>
